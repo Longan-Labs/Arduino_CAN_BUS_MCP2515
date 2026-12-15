@@ -25,16 +25,15 @@ You can install it similiar to any other Arduino libraries, using the Library Ma
 3. Click "INSTALL"
 
 - Install from a Zip file
-1. [Download this library](https://github.com/Longan-Labs/Aruino_CAN_BUS_MCP2515/archive/refs/heads/master.zip)
-2. Extract the zip file
-3. In the Arduino IDE, navigate to Sketch > Include Library > Add .ZIP Library
+1. [Download this library](https://github.com/Longan-Labs/Arduino_CAN_BUS_MCP2515/archive/refs/heads/master.zip)
+2. In Arduino IDE, choose Sketch > Include Library > Add .ZIP Library and select the downloaded ZIP.
 
 You can also read [how to install mcp_canbus library](https://www.ardu-badge.com/mcp_canbus) for a reference.
 
 ## Respository Contents
 
 * [**/examples**](./examples) - Example sketches for the library (.ino). Run these from the Arduino IDE.
-* [**/src**](./src) - Source files for the library (.cpp, .h).
+* [mcp_canbus.h](./mcp_canbus.h) and [mcp_canbus.cpp](./mcp_canbus.cpp) define the driver.
 * [**keywords.txt**](./keywords.txt) - Keywords from this library that will be highlighted in the Arduino IDE.
 * [**library.properties**](./library.properties) - General library properties for the Arduino package manager.
 
@@ -56,6 +55,19 @@ You can also read [how to install mcp_canbus library](https://www.ardu-badge.com
 - sendMsgBuf()
 - isRemoteRequest()
 - isExtendedFrame()
+
+### Reading frame flags
+
+Check that `CAN.readMsgBuf(&len, buf)` returned `CAN_OK` before calling `CAN.getCanId()` or `CAN.isExtendedFrame()`. Read the flags before sending another frame. A send updates the same message fields, and an empty read leaves them unchanged. An extended frame may have the same numeric identifier as a standard frame.
+
+### Masks and filters
+
+Use unshifted identifiers with this library. To match standard ID 522 (0x20A), configure both masks with `0x7FF` and set filters 0 through 5 to `0x20A`. Check the received frame format if you must exclude extended frames.
+
+```cpp
+for (byte i = 0; i < 2; ++i) CAN.init_Mask(i, 0, 0x7FF);
+for (byte i = 0; i < 6; ++i) CAN.init_Filt(i, 0, 0x20A);
+```
 
 ### Examples
 
