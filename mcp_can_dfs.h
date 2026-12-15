@@ -255,6 +255,11 @@
 #define MCP_16MHz_50kBPS_CFG2 (0xFA)
 #define MCP_16MHz_50kBPS_CFG3 (0x87)
 
+// 16 MHz / (2 * 7 * 24 time quanta) = 47,619.05 bit/s
+#define MCP_16MHz_47k619BPS_CFG1 (0x06)
+#define MCP_16MHz_47k619BPS_CFG2 (0xBE)
+#define MCP_16MHz_47k619BPS_CFG3 (0x07)
+
 #define MCP_16MHz_40kBPS_CFG1 (0x07)
 #define MCP_16MHz_40kBPS_CFG2 (0xFF)
 #define MCP_16MHz_40kBPS_CFG3 (0x87)
@@ -326,6 +331,7 @@
 #define CAN_31K25BPS        5
 #define CAN_33KBPS          6
 #define CAN_40KBPS          7
+#define CAN_47K619BPS       19
 #define CAN_50KBPS          8
 #define CAN_80KBPS          9
 #define CAN_83K3BPS         10

@@ -98,6 +98,10 @@ private:
 public:
     MCP_CAN(byte _CS);
     byte begin(byte speedset);                                      // init can
+#if defined(ARDUINO_ARCH_ESP32)
+    // Use the same CS pin for SPI setup and all controller transactions.
+    byte begin(int8_t sclk, int8_t miso, int8_t mosi, int8_t ss, byte speedset);
+#endif
     byte init_Mask(byte num, byte ext, unsigned long ulData);       // init Masks
     byte init_Filt(byte num, byte ext, unsigned long ulData);       // init filters
     byte sendMsgBuf(unsigned long id, byte ext, byte rtr, byte len, byte *buf);     // send buf

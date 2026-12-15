@@ -270,6 +270,12 @@ byte MCP_CAN::mcp2515_configRate(const byte canSpeed)
         cfg3 = MCP_16MHz_40kBPS_CFG3;
         break;
 
+        case (CAN_47K619BPS):
+        cfg1 = MCP_16MHz_47k619BPS_CFG1;
+        cfg2 = MCP_16MHz_47k619BPS_CFG2;
+        cfg3 = MCP_16MHz_47k619BPS_CFG3;
+        break;
+
         case (CAN_50KBPS):
         cfg1 = MCP_16MHz_50kBPS_CFG1;
         cfg2 = MCP_16MHz_50kBPS_CFG2;
@@ -404,7 +410,8 @@ byte MCP_CAN::mcp2515_init(const byte canSpeed)
 #endif
 
     // set boadrate
-    if(mcp2515_configRate(canSpeed))
+    res = mcp2515_configRate(canSpeed);
+    if(res != MCP2515_OK)
     {
 #if DEBUG_EN
         Serial.print("set rate fall!!\r\n");
@@ -616,6 +623,18 @@ byte MCP_CAN::begin(byte speedset)
     byte res = mcp2515_init(speedset);
     return ((res == MCP2515_OK) ? CAN_OK : CAN_FAILINIT);
 }
+
+#if defined(ARDUINO_ARCH_ESP32)
+byte MCP_CAN::begin(int8_t sclk, int8_t miso, int8_t mosi, int8_t ss, byte speedset)
+{
+    if (ss < 0) return CAN_FAILINIT;
+    SPICS = (byte)ss;
+    pinMode(SPICS, OUTPUT);
+    MCP2515_UNSELECT();
+    SPI.begin(sclk, miso, mosi, ss);
+    return mcp2515_init(speedset) == MCP2515_OK ? CAN_OK : CAN_FAILINIT;
+}
+#endif
 
 /*********************************************************************************************************
 ** Function name:           init_Mask
